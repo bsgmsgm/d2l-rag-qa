@@ -6,8 +6,8 @@
 ## 一句话状态
 
 代码、语料、检索、Streamlit 界面、25 题评测、75 条回答、指标、图表、5 个典型问题截图、
-Word/PDF 报告初稿均已完成。**还缺**：报告封面和第一章里的姓名/学号/班级/指导教师/组号、
-公开仓库链接；需要组员提供信息并确认公开仓库。
+Word/PDF 报告均已完成。报告封面和第一章已填入郑洋、詹恩鸣、大数据1班、孙程、35组，公开仓库
+已创建并推送：https://github.com/bsgmsgm/d2l-rag-qa。提交前只需组员做最终核对。
 
 ## 环境
 
@@ -72,13 +72,13 @@ Word/PDF 报告初稿均已完成。**还缺**：报告封面和第一章里的�
 - 报告 Word：`report/课程答疑助手_实验报告.docx`（41 页，Word 排版；目录和“共 41 页”已按 Word 校准）。
 - 报告 PDF：`report/课程答疑助手_实验报告.pdf`（55 页，LibreOffice 排版；目录和“共 55 页”已按 PDF 校准）。
 - 说明：Word 与 PDF 使用不同排版引擎，分页不同；两个文件各自的目录页码与总页数都按自身排版校准。
-  报告封面/1.1 目前是“（组长姓名）/（学号）/（待填）”等占位符。
+  报告封面和 1.1 已填真实信息；第 1.1 的代码仓库链接为 https://github.com/bsgmsgm/d2l-rag-qa。
 - 评测 CSV：`eval/results.csv`；逐题回答明细：`eval/generations.jsonl`；评分明细：`eval/scores.jsonl`；
   汇总：`eval/metrics.json`。
 - 图：`figures/`（架构、流程、语料长度、三配置正确性、检索指标、拒答率）。
 - 截图：`screenshots/`（首页、softmax、残差块来源、RNN、注意力掩码、域外拒答、RAG 提示词）。
 - 可复现代码：`src/`、`data/`、`eval/`、`scripts/`、`README.md`、`requirements.txt`、`.env.example`。
-- 代码仓库：本地已准备，尚未创建公开仓库；报告中的链接是“（待发布后填写）”。
+- 代码仓库：已创建并推送公开仓库 https://github.com/bsgmsgm/d2l-rag-qa。
 
 ## AI 使用情况（供报告第 8 章）
 
@@ -109,12 +109,12 @@ streamlit run src/app.py
 - 截图：先启动 Streamlit，再运行 `python scripts/take_screenshots.py`（需要 Edge/Playwright）
 - 报告：`python scripts/build_report.py`（需要课程模板和 `report/report_config.json`）
 
-## 还需要你/组员提供
+## 已收到的信息
 
-1. 组长姓名、学号；组员姓名、学号。
-2. 班级、指导教师、组号。
-3. 公开仓库平台（Gitee/GitHub）和仓库链接；需要组员登录/授权创建公开仓库，本 agent 不会擅自推送。
-4. 提交前核对：报告第 1 章、第 7 章实验数字、第 8 章 AI 使用说明、代码 README 和公开仓库链接。
+- 组长：郑洋（250508170143）；组员：詹恩鸣（250508170139）。
+- 班级：大数据1班；指导教师：孙程；组号：35组。
+- 公开仓库：https://github.com/bsgmsgm/d2l-rag-qa（已创建，公开）。
+- 仍需组员在提交前核对：报告第 1 章、第 7 章实验数字、第 8 章 AI 使用说明、README 和公开仓库链接。
 
 ## 提交前检查
 
