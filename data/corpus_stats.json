@@ -1,0 +1,12 @@
+{
+  "pages": 35,
+  "chunks": 1102,
+  "chars_total": 560340,
+  "chunk_min": 81,
+  "chunk_median": 557.0,
+  "chunk_mean": 508.5,
+  "chunk_max": 600,
+  "max_chars_target": 600,
+  "overlap": 80,
+  "note": "按二级标题(h2)聚合小节，仅在 PyTorch 标签内取正文；超 600 字按 80 字重叠切分。"
+}

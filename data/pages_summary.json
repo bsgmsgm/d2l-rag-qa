@@ -1,0 +1,247 @@
+[
+  {
+    "id": "p01_ndarray",
+    "url": "https://zh.d2l.ai/chapter_preliminaries/ndarray.html",
+    "title": "1.1 数据操作",
+    "sections": 7,
+    "chars": 14176
+  },
+  {
+    "id": "p02_pandas",
+    "url": "https://zh.d2l.ai/chapter_preliminaries/pandas.html",
+    "title": "1.2 数据预处理",
+    "sections": 6,
+    "chars": 10429
+  },
+  {
+    "id": "p03_linear_algebra",
+    "url": "https://zh.d2l.ai/chapter_preliminaries/linear-algebra.html",
+    "title": "1.3 线性代数",
+    "sections": 8,
+    "chars": 19946
+  },
+  {
+    "id": "p04_calculus",
+    "url": "https://zh.d2l.ai/chapter_preliminaries/calculus.html",
+    "title": "1.4 微积分",
+    "sections": 6,
+    "chars": 14757
+  },
+  {
+    "id": "p05_autograd",
+    "url": "https://zh.d2l.ai/chapter_preliminaries/autograd.html",
+    "title": "1.5 自动微分",
+    "sections": 7,
+    "chars": 8268
+  },
+  {
+    "id": "p06_probability",
+    "url": "https://zh.d2l.ai/chapter_preliminaries/probability.html",
+    "title": "1.6 概率与统计",
+    "sections": 8,
+    "chars": 15196
+  },
+  {
+    "id": "p07_linear_regression",
+    "url": "https://zh.d2l.ai/chapter_linear-regression/linear-regression.html",
+    "title": "2.1 线性回归",
+    "sections": 7,
+    "chars": 21381
+  },
+  {
+    "id": "p08_linear_regression_scratch",
+    "url": "https://zh.d2l.ai/chapter_linear-regression/linear-regression-scratch.html",
+    "title": "2.3 线性回归的从零开始实现",
+    "sections": 6,
+    "chars": 11260
+  },
+  {
+    "id": "p09_linear_regression_concise",
+    "url": "https://zh.d2l.ai/chapter_linear-regression/linear-regression-concise.html",
+    "title": "2.5 线性回归的简洁实现",
+    "sections": 7,
+    "chars": 5747
+  },
+  {
+    "id": "p10_generalization",
+    "url": "https://zh.d2l.ai/chapter_linear-regression/generalization.html",
+    "title": "2.6 泛化",
+    "sections": 6,
+    "chars": 17947
+  },
+  {
+    "id": "p11_weight_decay",
+    "url": "https://zh.d2l.ai/chapter_linear-regression/weight-decay.html",
+    "title": "2.7 权重衰减",
+    "sections": 7,
+    "chars": 20796
+  },
+  {
+    "id": "p12_softmax_regression",
+    "url": "https://zh.d2l.ai/chapter_linear-classification/softmax-regression.html",
+    "title": "3.1 softmax 回归",
+    "sections": 6,
+    "chars": 15798
+  },
+  {
+    "id": "p13_softmax_regression_scratch",
+    "url": "https://zh.d2l.ai/chapter_linear-classification/softmax-regression-scratch.html",
+    "title": "3.3 softmax 回归的实现",
+    "sections": 8,
+    "chars": 15942
+  },
+  {
+    "id": "p14_classification",
+    "url": "https://zh.d2l.ai/chapter_linear-classification/classification.html",
+    "title": "3.4 分类器的评估指标",
+    "sections": 5,
+    "chars": 11436
+  },
+  {
+    "id": "p15_mlp",
+    "url": "https://zh.d2l.ai/chapter_multilayer-perceptrons/mlp.html",
+    "title": "4.1 多层感知机",
+    "sections": 7,
+    "chars": 11027
+  },
+  {
+    "id": "p16_mlp_implementation",
+    "url": "https://zh.d2l.ai/chapter_multilayer-perceptrons/mlp-implementation.html",
+    "title": "4.2 实现",
+    "sections": 6,
+    "chars": 9548
+  },
+  {
+    "id": "p17_backprop",
+    "url": "https://zh.d2l.ai/chapter_multilayer-perceptrons/backprop.html",
+    "title": "4.3 反向传播",
+    "sections": 6,
+    "chars": 12976
+  },
+  {
+    "id": "p18_dropout",
+    "url": "https://zh.d2l.ai/chapter_multilayer-perceptrons/dropout.html",
+    "title": "4.6 暂退法",
+    "sections": 6,
+    "chars": 10185
+  },
+  {
+    "id": "p19_model_construction",
+    "url": "https://zh.d2l.ai/chapter_builders-guide/model-construction.html",
+    "title": "5.1 模块与模型构造",
+    "sections": 8,
+    "chars": 12111
+  },
+  {
+    "id": "p20_parameters_state_memory",
+    "url": "https://zh.d2l.ai/chapter_builders-guide/parameters-state-memory.html",
+    "title": "5.2 参数、状态与内存",
+    "sections": 6,
+    "chars": 13175
+  },
+  {
+    "id": "p21_init",
+    "url": "https://zh.d2l.ai/chapter_builders-guide/init.html",
+    "title": "5.3 初始化",
+    "sections": 6,
+    "chars": 12111
+  },
+  {
+    "id": "p22_saving_loading",
+    "url": "https://zh.d2l.ai/chapter_builders-guide/saving-loading.html",
+    "title": "5.6 保存、加载与预训练权重",
+    "sections": 7,
+    "chars": 14321
+  },
+  {
+    "id": "p23_why_conv",
+    "url": "https://zh.d2l.ai/chapter_convolutional-neural-networks/why-conv.html",
+    "title": "6.1 从全连接层到卷积",
+    "sections": 7,
+    "chars": 10926
+  },
+  {
+    "id": "p24_conv_layer",
+    "url": "https://zh.d2l.ai/chapter_convolutional-neural-networks/conv-layer.html",
+    "title": "6.2 图像卷积",
+    "sections": 7,
+    "chars": 11699
+  },
+  {
+    "id": "p25_padding_strides",
+    "url": "https://zh.d2l.ai/chapter_convolutional-neural-networks/padding-and-strides.html",
+    "title": "6.3 填充、步幅与空洞率",
+    "sections": 6,
+    "chars": 10595
+  },
+  {
+    "id": "p26_channels",
+    "url": "https://zh.d2l.ai/chapter_convolutional-neural-networks/channels.html",
+    "title": "6.4 多输入多输出通道",
+    "sections": 6,
+    "chars": 7959
+  },
+  {
+    "id": "p27_pooling",
+    "url": "https://zh.d2l.ai/chapter_convolutional-neural-networks/pooling.html",
+    "title": "6.5 汇聚层",
+    "sections": 8,
+    "chars": 8541
+  },
+  {
+    "id": "p28_alexnet",
+    "url": "https://zh.d2l.ai/chapter_convolutional-modern/alexnet.html",
+    "title": "7.1 AlexNet 与学得的图像表示",
+    "sections": 6,
+    "chars": 12948
+  },
+  {
+    "id": "p29_blocks",
+    "url": "https://zh.d2l.ai/chapter_convolutional-modern/blocks.html",
+    "title": "7.2 构建块、瓶颈与分支：VGG、NiN 与 GoogLeNet",
+    "sections": 7,
+    "chars": 18567
+  },
+  {
+    "id": "p30_batch_norm",
+    "url": "https://zh.d2l.ai/chapter_convolutional-modern/batch-norm.html",
+    "title": "7.3 规范化层",
+    "sections": 7,
+    "chars": 17867
+  },
+  {
+    "id": "p31_resnet",
+    "url": "https://zh.d2l.ai/chapter_convolutional-modern/resnet.html",
+    "title": "7.4 残差网络",
+    "sections": 8,
+    "chars": 22716
+  },
+  {
+    "id": "p32_sequence",
+    "url": "https://zh.d2l.ai/chapter_recurrent-neural-networks/sequence.html",
+    "title": "8.1 处理序列数据",
+    "sections": 7,
+    "chars": 12344
+  },
+  {
+    "id": "p33_rnn",
+    "url": "https://zh.d2l.ai/chapter_recurrent-neural-networks/rnn.html",
+    "title": "8.4 循环神经网络",
+    "sections": 9,
+    "chars": 26191
+  },
+  {
+    "id": "p34_qkv",
+    "url": "https://zh.d2l.ai/chapter_attention/queries-keys-values.html",
+    "title": "10.1 查询、键和值",
+    "sections": 6,
+    "chars": 11026
+  },
+  {
+    "id": "p35_attention_scoring",
+    "url": "https://zh.d2l.ai/chapter_attention/attention-scoring.html",
+    "title": "10.2 注意力评分与掩码",
+    "sections": 7,
+    "chars": 21385
+  }
+]

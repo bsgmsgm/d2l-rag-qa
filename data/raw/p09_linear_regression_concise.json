@@ -1,0 +1,37 @@
+{
+  "url": "https://zh.d2l.ai/chapter_linear-regression/linear-regression-concise.html",
+  "title": "2.5 线性回归的简洁实现",
+  "sections": [
+    {
+      "title": "页面概述",
+      "text": "在 2.3 节 中，我们用原始张量构建了线性回归的每个部件：参数分配、仿射前向传播、平方损失、反向模式微分、小批量生成器和 SGD 更新步。在 2.4 节 中，我们将这些组件整理成可复用的基类（ d2l.Module 、 d2l.DataModule 和 d2l.Trainer ），并验证了通过 trainer.fit(model, data) 训练 LinearRegressionScratch 能够复现基准结果。\n对只有 3 个参数的线性模型来说，手写并测试原始参数张量和更新规则轻而易举；但像 ResNet-50（ 7.4 节 ）或 GPT（ 11.2 节 ）这样的现代架构跨数十层管理数百万乃至数十亿个参数，并用带状态的自适应优化器训练。因此，PyTorch ( Paszke 等 2019年 ) 、JAX ( Frostig 等 2018年 ) （搭配 Flax 和 Optax）、TensorFlow ( Abadi 等 2016年 ) 和 MXNet ( Chen 等 2015年 ) 等深度学习框架都开箱即用地提供了针对硬件调优的层、经数值验证的损失原语和标准优化器。本节我们把这些高层构件接入 d2l.Module 和 d2l.Trainer ，看看线性回归可以写得多简洁。"
+    },
+    {
+      "title": "2.5.1 全连接层",
+      "text": "在简洁实现中，子类 LinearRegression(d2l.Module) 封装了一个输出单元数为 1 的内置全连接层，权重从 \\(\\mathcal{N}(0, 0.01^2)\\) 初始化，偏置初始化为零。\nPyTorch 的 nn.LazyLinear(1) 在构造时只需指定输出维度，会在首次前向传播时自动推断输入特征数 \\(d\\) 。\nclass LinearRegression(d2l.Module): \"\"\"Linear regression built from framework components.\"\"\" def __init__ ( self , lr): super (). __init__ () self .save_hyperparameters() self .net = nn.LazyLinear( 1 ) def weight_init( self , module): if isinstance (module, nn.Linear): nn.init.normal_(module.weight, std = 0.01 ) nn.init.zeros_(module.bias)\n注意， LinearRegression 甚至无需定义 forward ：它直接继承 2.4 节 中的 Module.forward ，后者会自动调用 self.net(X) 。"
+    },
+    {
+      "title": "2.5.2 损失函数",
+      "text": "我们不再手写 \\((\\hat{y} - y)^2 / 2\\) ，而是将 loss 交给框架内置的均方误差原语。标准均方误差省去了从零实现中的 \\(\\frac{1}{2}\\) 系数，因此损失值是从零实现的两倍，最终趋平于 \\(\\sigma^2 = 10^{-4}\\) 而非 \\(\\sigma^2 / 2\\) 。\nMXNet 的 gluon.loss.L2Loss 本身已包含 \\(\\frac{1}{2}\\) 系数，因此我们将其乘以 \\(2\\) 以匹配标准均方误差。\n@d2l.add_to_class (LinearRegression) def loss( self , y_hat, y): fn = nn.MSELoss() return fn(y_hat, y)"
+    },
+    {
+      "title": "2.5.3 优化器",
+      "text": "类似地， configure_optimizers 返回框架内置的小批量 SGD 优化器，并绑定模块已注册的参数与学习率 self.lr ：\n@d2l.add_to_class (LinearRegression) def configure_optimizers( self ): return torch.optim.SGD( self .parameters(), self .lr)"
+    },
+    {
+      "title": "2.5.4 使用框架组件训练",
+      "text": "定义好 LinearRegression 后，训练只需实例化数据模块、模型（学习率设为 \\(\\eta = 0.015\\) ，是从零实现中 \\(\\eta = 0.03\\) 的一半，以抵消翻倍的 MSE 梯度）以及 d2l.Trainer(max_epochs=10) ，然后调用 trainer.fit(model, data) ：\ndata = d2l.SyntheticRegressionData(w = d2l.tensor([ 2 , - 3.4 ]), b = 4.2 ) model = LinearRegression(lr = 0.015 ) model(data.X[: 1 ]) # Creates the parameters of the lazy layer model.net. apply (model.weight_init) trainer = d2l.Trainer(max_epochs = 10 ) trainer.board.yscale = 'log' trainer.fit(model, data)\nprint ( f\"validation loss: { trainer . history[ 'val_loss' ][ - 1 ] :.2e} \" )\nvalidation loss: 1.01e-04\n最终验证损失落在理论噪声下限 \\(\\sigma^2 = 10^{-4}\\) 上下约 \\(3\\%\\) 范围内，与从零实现一致。下面添加一个辅助方法 get_w_b ，从框架层中取出学得的权重张量和偏置，并与 \\((\\mathbf{w}^*, b^*)\\) 对比：\n@d2l.add_to_class (LinearRegression) def get_w_b( self ): return self .net.weight.detach(), self .net.bias.detach()\nw, b = model.get_w_b() w_error = d2l.numpy(d2l.reshape(w, data.w.shape) - data.w) b_error = d2l.numpy(b - data.b) print ( 'error in w:' , ', ' .join( f' { e :.1e} ' for e in w_error)) print ( 'error in b:' , ', ' .join( f' { e :.1e} ' for e in b_error))\nerror in w: -2.1e-04, 9.5e-04\nerror in b: -1.1e-03\n\\(\\hat{\\mathbf{w}}\\) 和 \\(\\hat{b}\\) 的误差同样保持在千分之一左右，与从零实现的结果吻合——无论层由谁编写，主要的误差来源（ \\(1{,}000\\) 个样本上的标签噪声及 \\(10\\) 轮后的残余距离）完全相同。\n过去三节的所有检验都依赖已知真实值参数，这在真实数据集上是无法奢望的；在 2.6 节 中，我们将讨论如何仅凭留出数据评估模型。"
+    },
+    {
+      "title": "2.5.5 小结",
+      "text": "借助高层框架 API，线性回归精简为 d2l.Module 子类中的单个全连接层， loss 委托给内置均方误差， configure_optimizers 委托给内置 SGD。由于标准均方误差省略了从零实现目标中的 \\(\\frac{1}{2}\\) 因子，损失（趋平于 \\(\\sigma^2 = 10^{-4}\\) ）及其梯度均翻倍，因此将学习率减半至 \\(\\eta = 0.015\\) 即可复现从零实现的参数更新。因为 LinearRegression 遵循 d2l.Module 约定， d2l.Trainer 无需对数据管道或训练循环做任何修改就能完成拟合。"
+    },
+    {
+      "title": "2.5.6 练习",
+      "text": "[code] 无偏置的全连接层 。用不含偏置的层构建 LinearRegression （每个框架的全连接层都提供关闭偏置的参数），并按本节方式训练。 训练前，利用 2.3 节 中的期望平方误差公式（注意均方误差中的 \\(2\\) 倍因子），预测验证损失最终趋平的数值，然后验证你的预测。 预测权重会收敛到何处，以及它们最终距离 \\(\\mathbf{w}^*\\) 有多远。由于特征均值为零，缺失的偏置对权重的作用相当于标准差为 \\(b^* = 4.2\\) 的标签噪声，它会同时进入 2.2.3 节 的估计误差和 2.1 节 中小批量 SGD 的噪声球。将你的预测与训练后权重的误差对比。 [code] 多输出回归 。将 LinearRegression 中层的输出宽度从 1 改为 2。构造 data 后，在 data.y 上追加第二列标签 \\(y_2 = \\mathbf{x}^\\top \\mathbf{w}_2^* + b_2^* + \\epsilon_2\\) ，用自选的生成参数与同等大小的噪声从 data.X 计算得到。 证明对两个输出求和的平方损失可以拆分为两个相互独立的线性回归（每个输出一个），由此说明一个输出学得的参数不依赖另一个输出的标签。 框架损失会对小批量 \\(\\mathcal{B}\\) 的 \\(|\\mathcal{B}| \\times 2\\) 误差矩阵的所有元素取平均，而不仅仅是按样本平均。说明每个输出的参数梯度相对于单输出模型按什么因子缩小（缩小为原来的几分之一），以及取多大学习率才能复现单输出训练过程。从相同的初始参数出发、在相同的小批量序列上训练两个模型以验证结论。 [code] 特征尺度与步长 。构造 data 后将 data.X 的第一列乘以 100，保持 data.y 不变，使该特征对应的真实生成权重变为 \\(0.02\\) 。回想练习 1 的结论：一旦 \\(\\eta\\) 超过 \\(2/\\mu_{\\max}\\) （其中 \\(\\mu_{\\max}\\) 是损失海森矩阵 \\(\\mathbf{H}\\) 的最大特征值），梯度下降就会发散。 计算 LinearRegression.loss 的 \\(\\mathbf{H}\\) ，并估算缩放前后的特征值。 预测缩放前后训练不发散的最大学习率，并在这两个临界值附近训练以验证预测。 在略低于新上限的学习率下，预测第二个权重需要多少次更新才能将其误差缩小到原来的 1/100，并将预测与实测对比。接着按 1.2 节 的方法标准化缩放后的特征，验证 lr=0.015 重新恢复有效。 [code] 优化误差与估计误差 。● 在 SyntheticRegressionData 上令 num_train 依次取 \\(5, 50, 500, 5{,}000\\) 且 batch_size=min(32, num_train) ，用 lr=0.015 和 max_epochs=10 训练 LinearRegression 。对每次运行，比较训练后权重与真实生成权重 \\(\\mathbf{w}^*\\) （保存在 data.w 中）的距离 \\(\\|\\hat{\\mathbf{w}} - \\mathbf{w}^*\\|_2\\) ，以及同一训练数据上最小二乘法解（按 2.2.3 节 计算）的对应距离。 统计每次运行的参数更新次数，并解释各个 num_train 下两种误差之比。 找出 num_train=5 时需要训练多少轮，误差才能降到最小二乘法误差的两倍以内。\n讨论\nAbadi, Martı́n, Paul Barham, Jianmin Chen, 等 . 2016年. 《Tensor F low: A system for large-scale machine learning》 . 12th USENIX S ymposium on O perating S ystems D esign and I mplementation ( OSDI 16) , 265～83. https://www.usenix.org/conference/osdi16/technical-sessions/presentation/abadi . Chen, Tianqi, Mu Li, Yutian Li, 等. 2015年. 《 MXNET : A flexible and efficient machine learning library for heterogeneous distributed systems》 . Ar X iv:1512.01274 . https://arxiv.org/abs/1512.01274 . Frostig, Roy, Matthew James Johnson, 和 Chris Leary. 2018年. 《Compiling machine learning programs via high-level tracing》 . 收入 Proceedings of Systems for M achine L earning . https://mlsys.org/Conferences/2018/doc/19.pdf . Paszke, Adam, Sam Gross, Francisco Massa, 等 . 2019年. 《Py T orch: An imperative style, high-performance deep learning library》 . Advances in N eural I nformation P rocessing S ystems 32: 8026～37. https://proceedings.neurips.cc/paper/2019/hash/bdbca288fee7f92f2bfa9f7012727740-Abstract.html ."
+    }
+  ],
+  "id": "p09_linear_regression_concise",
+  "source": "《动手学深度学习》中文版（zh.d2l.ai）",
+  "license": "CC BY-SA 4.0（以原站标注为准）"
+}

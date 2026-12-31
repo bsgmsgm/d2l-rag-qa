@@ -1,0 +1,50 @@
+{
+  "in_domain": {
+    "llm_only": {
+      "n": 20,
+      "mean_score": 1.0,
+      "hit@3": null,
+      "mrr": null,
+      "citation_rate": null,
+      "refusal_rate": 0.0
+    },
+    "vector": {
+      "n": 20,
+      "mean_score": 0.925,
+      "hit@3": 0.9,
+      "mrr": 0.7058,
+      "citation_rate": 0.85,
+      "refusal_rate": 0.0
+    },
+    "hybrid": {
+      "n": 20,
+      "mean_score": 1.0,
+      "hit@3": 0.9,
+      "mrr": 0.7225,
+      "citation_rate": 0.85,
+      "refusal_rate": 0.0
+    }
+  },
+  "out_of_domain": {
+    "llm_only": {
+      "n": 5,
+      "refusal_rate": 0.4,
+      "mean_score": 0.4
+    },
+    "vector": {
+      "n": 5,
+      "refusal_rate": 1.0,
+      "mean_score": 1.0
+    },
+    "hybrid": {
+      "n": 5,
+      "refusal_rate": 1.0,
+      "mean_score": 1.0
+    }
+  },
+  "counts": {
+    "questions": 25,
+    "answers": 75,
+    "configs": 3
+  }
+}
